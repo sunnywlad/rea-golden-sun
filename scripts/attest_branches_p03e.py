@@ -63,8 +63,48 @@ EXPECTED = {"codec=1": ("step_p21_codec1_verification.json",) * 2,
             "draw_mode=12": ("step_p32_mode12_verification.json",) * 2}
 
 
+# empreinte de chaque preuve relue ; une preuve refaite demande une nouvelle relecture, puis sa nouvelle empreinte
+PROOF_SHA256 = {
+    "P0.3b_pixels_verification.json": "3ab658d10326e6636e6d4e3e23f4b40f59f13cea17b969dd4f0bca0e0e3ce39a",
+    "P0.3c_pixels_verification.json": "c23b4b7e9d951147afea31f35dce2e9ae8ef768e3d7aed1207cbfbcb4b30308a",
+    "P0.3d_pixels_verification.json": "5f0dfa38f7aea71aba4dcb3c13f9de14208235383e4716de99204f1a328776f0",
+    "P0.3e_drawkinds_verification.json": "748ff807bbadc419532dd3f2e3bffaf24eb07b13b6a2c9a35578695d16ef6702",
+    "P0.3e_functions_by_witness.json": "000c839ebad921832a61c84c762fcd35d3e33f2fd394357da993bcef450a88c3",
+    "P0.3e_layers2_verification.json": "3df5c3567afefff54faacdbacbd87970a6314a805b8a32b6560f5c4a09fafe68",
+    "P0.3e_layers4_verification.json": "06c72af6be8ea8fb2588d381f215161041da680e51b340c6cc1578bda976dd3a",
+    "P0.3e_opcodes_verification.json": "bc306f7162e3a40b1ece7b6685b918fd182f81b655005c591bf4e530f7b47d30",
+    "P0.3e_shadow_verification.json": "f51b665e830a5f3996c6c1b2d54f54369133d78a5dc1107bd253681cc6f71c40",
+    "P0.3e_spr028_verification.json": "adf6a10a6c90f5ff20574c8de04fabc9fa1058c32756f9c76e068542979e471a",
+    "P2.3a2_pixels_verification.json": "8bbcac851d9e6b9845ef78b36ddce6d104967f6939cc55816ebfd62ff2328be3",
+    "P4.3b_pixels_2couches_verification.json": "49f0f6c40ad88d54e1a7cb1f89e80d43694c45fb425d8052709ce50424351c2c",
+    "P4.3b_pixels_verification.json": "37c35353eca189440d3342ee2521482d8d5befdc390794ea7bd5a604d60bed96",
+    "P6.3_boot_chain_v2.json": "37e0581dac80f1e2f2d5721b231bc2ac992267a6225ba8621361bcc2f1ec8597",
+    "P6.3_pixel_verification.json": "3abc66a0c0c378b436e9e4032df5ffaf906c4756abec4e31115678778a33b7e8",
+    "P6.3a2_obj_verification.json": "b28681bb13f031bf18432fe53cd8b0afd59b2850cdaf2c5cf38a49bd0bfea726",
+    "P6.3a3_composition_verification.json": "2615b9f66d2a81938f9df70f2bf32c56d4ecd1f1e1dd69d7751b6d16912bb0e5",
+    "step46_p59_reopened.json": "ae0efc4ca413bfddcbacb45323e5c8c2036d74e95c7dff3cee7270641afd162f",
+    "step47b_p59b_reopened.json": "1be215c582b10dc5dfbab4625272319298629a4ecd2ef7ae6837d5fac7840861",
+    "step47c_p59c_reopened.json": "33845051f36d66dbacd353c45a849afe8db36ee1f5b70d68cb6b90bfca2df7ed",
+    "step47d_p59d_reopened.json": "8ffc5d71ed38aeafb93f5190dc1d1fe5e4370b9ef0f09a98cc2553ecfa1f03ef",
+    "step_p21_codec1_verification.json": "1976c10b9074fb95efad746dd1b5a8de7f648fc5798b3951a487ab7be0706f5c",
+    "step_p22_codec3_verification.json": "12909a1ba98dd8ec4088576a9a823c9cf1fed502338982bed28f2b1a200c37a2",
+    "step_p23_codec_other_verification.json": "8312533df78eea8322e543295c4b7f2c17bcd5dc8bd02c39a5911d03b3f74b25",
+    "step_p24_drawkinds_verification.json": "8c350a912c4510db7b0c0f0bcbb0a93c1d800b5a2c2f88421f957f2d56af8253",
+    "step_p25_timeline_verification.json": "e4ea20bc7bb42b541be606a07491cf27b6931af0d7f20f30b04742ed4f917181",
+    "step_p26_frames_null_verification.json": "351b7e3b9568b04efdf507c442c03ae5dc45f22e4dff79f20ff7047cfea86ccf",
+    "step_p31_modes_verification.json": "4dd76c63eb81a3dff71184ace1f90412d90c9fe6fe3ae735b7e759894dca3b3f",
+    "step_p32_mode12_verification.json": "e6236dde46da2139f8a792ead2b2028665e4f9b1736d2ec7cc14c0ecad917095",
+    "step_p41_shapes_verification.json": "156654a8d64dfaa67c300fdfed06ac0a27a236449c0c2d44d53f4725188a37bd",
+    "step_p43a_layers_verification.json": "4c59bc93c0bdce3d1d79cdeb110fd3b7372e4e6d646ebcef08c0a14426cdee18",
+    "step_p44_shadow_verification.json": "0e9dd2b8f2d1f75e79b2b1eb233f4075dac96c1597bb2bda2f081e7c648781f0",
+}
+
+
 def load(name):
-    return json.loads((WORK / name).read_text())
+    """Une preuve lue est exactement celle qui a été relue : tout autre contenu est refusé."""
+    content = (WORK / name).read_bytes()
+    assert sha(content) == PROOF_SHA256[name], f"work/{name} : contenu différent de la preuve relue"
+    return json.loads(content)
 
 
 def u32(at):
@@ -319,12 +359,11 @@ def sprites_named(node):
 
 
 def execution_proof(link, sprite):
-    path = ROOT / link
-    content = path.read_bytes()
-    data = json.loads(content)
+    name = link.removeprefix("work/")
+    data = load(name)
     assert data.get("rom_sha1", ROM_SHA1) == ROM_SHA1, "preuve d'exécution sur une autre ROM"
     assert sprite in sprites_named(data), f"la preuve d'exécution {link} ne nomme pas SPR_{sprite:03}"
-    return {"path": link, "sha256": sha(content)}
+    return {"path": link, "sha256": PROOF_SHA256[name]}
 
 
 def chain(sprite, proof, streams, trace):
@@ -418,7 +457,8 @@ DATA_ANCHORS = {0x0800779C, 0x04000000}  # palette en ROM, registre d'affichage
 
 def ghidra_anchors():
     found = set()
-    for name in ("step46_p59_reopened.json", "step47b_p59b_reopened.json", "step47c_p59c_reopened.json"):
+    for name in ("step46_p59_reopened.json", "step47b_p59b_reopened.json", "step47c_p59c_reopened.json",
+                 "step47d_p59d_reopened.json"):
         if not (WORK / name).exists():
             continue
         data = load(name)
