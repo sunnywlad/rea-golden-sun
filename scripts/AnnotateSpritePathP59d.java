@@ -27,7 +27,7 @@ public class AnnotateSpritePathP59d extends GhidraScript {
 
   private void buildAnnotations() {
     add(0x0800b7c0L,"M3 | Provenance: work/P0.3e_functions_by_witness.json and work/step210.md. Static reading only: calls Func_b798 when metadata->frames is null. Never called in any traced run; the traced null-frames path of SPR_476 is Func_b6b8 then Func_b798. Func_b7c0 is a local label, not an adopted name.");
-    add(0x03002400L,"Outside the sprite chain in this project: this address lies inside the field copy of Func_a494 (03002000). In the separate P5.2 viewer context the same RAM address holds the viewer copy of Func_1dc8 (M12, forced entry): work/step44_runtime_func1dc8_ghidra_verification.json.");
+    add(0x03002400L,"Outside the sprite chain in this project: this address lies inside a controlled-invocation copy of Func_a494 (03002000; forced entry, natural call not established): work/step37_runtime_funca494.md. In the separate P5.2 viewer context the same RAM address holds the viewer copy of Func_1dc8 (M12, forced entry): work/step44_runtime_func1dc8_ghidra_verification.json.");
     add(0x0800a97cL,"M7 | Provenance: work/step28_decode_verification.json and work/P0.3e_functions_by_witness.json. Decompressor used by codec 3 under a draw mode (traced on SPR_000, modes 1 to 15); the codec dispatch itself is in Func_aa0c. Func_a97c is a local label only.");
   }
   private void add(long at,String text){annotations.put(at,text);}

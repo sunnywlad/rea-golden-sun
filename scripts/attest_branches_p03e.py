@@ -85,7 +85,7 @@ PROOF_SHA256 = {
     "step46_p59_reopened.json": "ae0efc4ca413bfddcbacb45323e5c8c2036d74e95c7dff3cee7270641afd162f",
     "step47b_p59b_reopened.json": "1be215c582b10dc5dfbab4625272319298629a4ecd2ef7ae6837d5fac7840861",
     "step47c_p59c_reopened.json": "33845051f36d66dbacd353c45a849afe8db36ee1f5b70d68cb6b90bfca2df7ed",
-    "step47d_p59d_reopened.json": "8ffc5d71ed38aeafb93f5190dc1d1fe5e4370b9ef0f09a98cc2553ecfa1f03ef",
+    "step47d_p59d_reopened.json": "f330dd95ebf9f2dabdfeed9417c4fe9c154b6fbc9ca73166d99c87419ed5e1e3",
     "step_p21_codec1_verification.json": "1976c10b9074fb95efad746dd1b5a8de7f648fc5798b3951a487ab7be0706f5c",
     "step_p22_codec3_verification.json": "12909a1ba98dd8ec4088576a9a823c9cf1fed502338982bed28f2b1a200c37a2",
     "step_p23_codec_other_verification.json": "8312533df78eea8322e543295c4b7f2c17bcd5dc8bd02c39a5911d03b3f74b25",
@@ -459,8 +459,6 @@ def ghidra_anchors():
     found = set()
     for name in ("step46_p59_reopened.json", "step47b_p59b_reopened.json", "step47c_p59c_reopened.json",
                  "step47d_p59d_reopened.json"):
-        if not (WORK / name).exists():
-            continue
         data = load(name)
         if data["verified"] and data["state"]["rom_sha1"] == ROM_SHA1:  # sinon ses ancres manquent : lignes ouvertes
             found |= {int(a["address"], 16) for a in data["state"]["anchors"] if a["mapped"] and a["comment"]}
