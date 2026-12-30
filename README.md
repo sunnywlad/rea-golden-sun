@@ -1,40 +1,51 @@
 # Golden Sun × REA
 
-Analyse de la ROM de Golden Sun (USA) par rétro-ingénierie : récupération de fonctions Thumb/ARM dans Ghidra, puis compréhension d'un chemin de rendu de sprite jusqu'à la vérification pixel par pixel dans un émulateur.
+L'analyse par rétro-ingénierie du jeu Golden Sun (Game Boy Advance, 2001) : retrouver les fonctions dans la ROM, puis suivre un sprite jusqu'à l'écran et prouver que l'analyse est juste. Pour les curieux de la rétro-ingénierie qui veulent voir une démarche complète, avec ses preuves.
 
-Ce dépôt contient l'analyse, les scripts, les rapports et les empreintes. Il ne contient aucun contenu du jeu.
+Ce dépôt contient les scripts, les rapports et les empreintes. Il ne contient aucun contenu du jeu.
 
-## Chapitres
+## Le problème et le résultat
 
-1. **Découverte** (étapes 0 à 6) : cartographie de la ROM et mise en place du banc d'analyse.
-2. **Récupération Ghidra** (étapes 7 à 26) : récupération des fonctions Thumb, résolution des alias et des appels indirects, couverture finale de 98,67 %.
-3. **Sémantique SPR_000** (étapes 27 à 32) : décodage, téléversement VRAM/palette/OAM et miroir du sprite SPR_000, confirmés dans le PPU de mGBA, puis comparaison avec une référence HTML5 tierce.
-4. **Rangement parallèle** (lot 33) : archivage vérifié des projets Ghidra intermédiaires et index SQLite des étapes.
+Une ROM est un bloc d'octets sans noms ni limites de fonctions. Une analyse peut y paraître juste et être fausse. Ici, chaque étape laisse une preuve que l'on peut refaire.
 
-État courant : `RUN_STATE.md` et `CLEAR_HANDOFF.md`. Un rapport par étape dans `work/stepNN.md`.
+- **Fonctions retrouvées** : 2 223 des 2 253 fonctions de référence dans le projet retenu, soit 98,67 % ([étape 26](work/step26.md)). Les 30 dernières ont été récupérées ensuite, dans une copie séparée ([étape 34](work/step34.md)).
+- **Un sprite suivi jusqu'à l'écran** : décodage, envoi en mémoire vidéo, couleurs et miroir. Le résultat est comparé à celui de l'émulateur mGBA : aucun écart sur 1 024 pixels, dans les deux orientations ([étape 31](work/step31.md)).
 
-## Reproduire une preuve
+## Essayer
 
-1. Fournir sa propre ROM Golden Sun (USA, Europe), SHA1 `5c4695205413df7db52b9a184815a07783999971`, dans `work/rom/`.
-2. Ouvrir le rapport de l'étape voulue : il donne la commande exacte et le SHA256 attendu du JSON de preuve.
-3. Lancer le script d'audit indiqué, par exemple `scripts/audit_sprite_rgb.py` pour l'étape 30.
-4. Comparer le SHA256 du JSON produit à celui du rapport.
+Il faut [uv](https://docs.astral.sh/uv/) et votre propre ROM de Golden Sun (USA, Europe), de SHA1 `5c4695205413df7db52b9a184815a07783999971`. Nommez-la exactement `work/rom/Golden Sun (USA, Europe).gba`.
 
-Les étapes 31 et suivantes demandent mGBA 0.10.5 (voir `work/step31.md`). Les projets Ghidra archivés se restaurent avec `scripts/archive_projects.py restore`. L'index SQLite se régénère avec `scripts/project_index.py`.
+Exemple : reconstruire le sprite et contrôler son miroir ([étape 30](work/step30.md)).
 
-## Règle de non-publication
-
-Ne jamais publier :
-
-- la ROM, un ELF dérivé, une image, un état de sauvegarde ;
-- un bloc de données extrait de la ROM ;
-- un projet Ghidra.
-
-Le jeu relève du droit d'auteur de Nintendo et Camelot. L'analyse, les scripts, les rapports et les empreintes sont publiables.
-
-Le `.gitignore` fonctionne en liste blanche, et un hook `pre-commit` refuse les extensions et chemins interdits :
-
+```sh
+uv run --no-project --with unicorn==2.1.4 python scripts/audit_sprite_rgb.py work/step30_rgb_verification.json
+sha256sum work/step30_rgb_verification.json
 ```
+
+L'empreinte attendue est dans le rapport de l'étape. Les autres étapes se refont de la même façon : le rapport `work/stepNN.md` donne la commande et l'empreinte. Certaines demandent aussi une copie des dépôts de référence dans `external/`, au commit noté dans [external_references.json](work/external_references.json), et mGBA 0.10.5 à l'étape 31.
+
+## Comment c'est fait
+
+1. **Préparer** (étapes 0 à 6) : cartographier la ROM et monter le banc d'analyse, avec Ghidra et [REA](https://github.com/morluto/rea).
+2. **Retrouver les fonctions** (étapes 7 à 26, puis 34) : des scripts proposent des fonctions, les créent dans Ghidra et vérifient que rien d'autre n'a changé.
+3. **Comprendre un sprite** (étapes 27 à 32) : exécuter le code du jeu dans un banc d'essai, puis comparer à mGBA et à une version HTML5 du moteur.
+4. **Ranger** (étape 33) : archiver les projets intermédiaires et indexer les étapes.
+
+L'état détaillé est dans [RUN_STATE.md](RUN_STATE.md).
+
+## Limites
+
+- La récupération est guidée par un désassemblage de référence. Ce n'est pas une détection autonome.
+- La comparaison à l'écran porte sur une image d'un seul sprite, dans un émulateur et non sur une console.
+- Le code C produit par Ghidra aide à lire. Son équivalence avec le jeu n'est pas démontrée.
+
+## Crédits et droits
+
+L'analyse s'appuie sur le désassemblage gsret/goldensun, sur [alchemy](https://github.com/PascalPixel/alchemy), [Game Tools Collection](https://github.com/RyudoSynbios/game-tools-collection), [goldensun_html5](https://github.com/jjppof/goldensun_html5) et [mGBA](https://github.com/mgba-emu/mgba).
+
+Golden Sun appartient à Nintendo et Camelot. Ne publiez jamais la ROM, une image, une sauvegarde, un bloc de données extrait ni un projet Ghidra. Pour contribuer, installez le contrôle qui refuse ces fichiers avant un commit :
+
+```sh
 cp hooks/pre-commit .git/hooks/pre-commit
 chmod +x .git/hooks/pre-commit
 ```
