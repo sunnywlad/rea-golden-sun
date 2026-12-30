@@ -20,7 +20,7 @@
 2. `verify` : SHA de l'archive, chaque membre contre les sources vivantes, projet retenu et JSON protégés.
 3. Restauration d'essai de `ghidra_thumb_special_pair_probe` hors du projet, vérifiée au manifeste, `diff -rq` identique.
 4. Revue indépendante de l'archive : SHA conforme, 27 noms attendus, aucun membre du projet retenu, aucun chemin absolu ni `..`, extraction complète des 27 projets identique aux sources. Verdict GO.
-5. `prune` lancé par Wladimir via l'orchestrateur, `verify` repassé ensuite.
+5. `prune` lancé par sunnywlad via l'orchestrateur, `verify` repassé ensuite.
 
 ## Chemins dans les documents
 

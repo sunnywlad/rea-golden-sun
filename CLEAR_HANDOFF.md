@@ -6,7 +6,7 @@ L’étape 34 est terminée : les 30 entrées ROM restantes ont été récupér�
 
 - Candidat prêt, fermé puis rouvert et comparé : `work/ghidra_step34_runtime_arm_scoped/step9.gpr`.
 - Baseline retenue, intacte : `work/ghidra_thumb_special_pair_scoped/step9.gpr`.
-- Le candidat n’est pas promu. Toute promotion attend l’ordre explicite de Wladimir.
+- Le candidat n’est pas promu. Toute promotion attend l’ordre explicite de sunnywlad.
 - Aucun nouveau lot n’est autorisé.
 
 La récupération des entrées de stockage ROM ne couvre pas les fonctions copiées en DMA vers des buffers runtime. Restent notamment `Func_9bb8`, `Func_55d8` (copie `Func_20f4` vers la pile) et `Func_d304` (copie `Func_a494` vers un bloc alloué). Ne pas les traiter sans autorisation.

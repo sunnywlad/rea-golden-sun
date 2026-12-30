@@ -1,6 +1,6 @@
 # Étape 25 : les 35 autres fonctions à pools internes
 
-**Étape terminée et travail mis en pause à la demande de Wladimir.** Aucun lot suivant n'est lancé.
+**Étape terminée et travail mis en pause à la demande de sunnywlad.** Aucun lot suivant n'est lancé.
 
 Projet validé : `archive:ghidra_thumb_inline_remaining_scoped/step9.gpr`, programme `gs_us_map.elf`. **2 591 fonctions**, dont **2 221/2 253 entrées ROM de référence (98,58 %)**. Il reste 32 entrées de référence. La baseline REA reste 1 914 procédures et 1 544 entrées reconnues ; tous les gains de cette récupération sont guidés par le désassemblage de référence.
 

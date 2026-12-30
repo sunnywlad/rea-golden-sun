@@ -1,6 +1,6 @@
 # Étape 26 : Func_12518 et Func_fa674
 
-**Étape terminée après levée de la pause par Wladimir. Le lot autorisé est récupéré et validé. Aucun autre lot lancé.**
+**Étape terminée après levée de la pause par sunnywlad. Le lot autorisé est récupéré et validé. Aucun autre lot lancé.**
 
 Projet retenu : `work/ghidra_thumb_special_pair_scoped/step9.gpr`, programme `gs_us_map.elf`. **2 593 fonctions**, dont **2 223/2 253 entrées ROM de référence, soit 98,67 %**. Il reste trente entrées. La baseline REA reste 1 914 procédures et 1 544 entrées reconnues ; cette récupération est guidée par la référence.
 

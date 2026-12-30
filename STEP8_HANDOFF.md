@@ -147,7 +147,7 @@ Analyser la ROM Golden Sun USA (SHA1 `5c4695205413df7db52b9a184815a07783999971`)
 
 ## Étape 26 : Func_12518 et Func_fa674
 
-- Pause levée explicitement par Wladimir. Projet validé : `work/ghidra_thumb_special_pair_scoped/step9.gpr`, 2 593 fonctions, rappel ROM 2 223/2 253 (98,67 %).
+- Pause levée explicitement par sunnywlad. Projet validé : `work/ghidra_thumb_special_pair_scoped/step9.gpr`, 2 593 fonctions, rappel ROM 2 223/2 253 (98,67 %).
 - Plan `work/thumb_special_pair_final_plan/` régénéré et provenance contrôlée. Deux fonctions, 674 instructions, 1 420 octets. Vingt mots de pool : seize nouvelles unités undefined4 et quatre pointeurs préexistants conservés.
 - Zéro override RETURN nécessaire. Copie d'analyse `ghidra_thumb_special_pair_probe` à ne pas promouvoir : ArmAnalyzer y crée une donnée hors pools à 0x03001c90. La copie propre retenue ne reçoit que les modifications approuvées, sans ArmAnalyzer.
 - Anciens noms/corps de fonctions, instructions, données définies et mémoire conservés. Après fermeture/réouverture puis second passage : snapshots, cibles, pools et C identiques. Aucun processus Ghidra restant.
@@ -165,7 +165,7 @@ Aucun Ghidra lancé, aucun nom/type appliqué, aucune récupération supplément
 
 Prochain lot sémantique retenu : suivre SPR_000, animation 0, jusqu'à Func_9bb8 et au tampon de pixels. Détailler les seize modes du paramètre de dessin à partir des sources déjà présentes, puis vérifier dispatch, tables de conversion et exemple reproductible. L'accès à l'interface en jeu est un lot distinct. Clones partiels à historique court, révisions dans `work/external_references.json`, périmètre dans `external/README.md`. Aucune dépendance installée et aucun build externe vérifié.
 
-30 entrées restent absentes : 12 Thumb ROM ordinaires, 2 ARM ROM (Func_404 et Func_20f4), 12 entrées de stockage rom_770 et 4 code/donnée. Aucun prochain lot de récupération choisi ou lancé. La pause précédente est levée ; l'autorisation de récupération portait sur la paire maintenant terminée. Wladimir a ensuite demandé la poursuite du déchiffrement sémantique, décrite en tête de ce fichier. Voir `RUN_STATE.md` pour les limites et la procédure des prochaines copies.
+30 entrées restent absentes : 12 Thumb ROM ordinaires, 2 ARM ROM (Func_404 et Func_20f4), 12 entrées de stockage rom_770 et 4 code/donnée. Aucun prochain lot de récupération choisi ou lancé. La pause précédente est levée ; l'autorisation de récupération portait sur la paire maintenant terminée. sunnywlad a ensuite demandé la poursuite du déchiffrement sémantique, décrite en tête de ce fichier. Voir `RUN_STATE.md` pour les limites et la procédure des prochaines copies.
 
 Les contrôles du planificateur de l'étape 25 restent conservés : trois cas invalides rejetés et 45 layouts antérieurs identiques dans `work/thumb_special_planner_checks.json`. Ne pas transformer Exports_185000 en pointeur Thumb. La reconstruction des buffers runtime du code copié reste distincte du rappel des entrées de stockage ROM.
 
@@ -181,7 +181,7 @@ python3 -I scripts/validate_pointer_xrefs.py work/pointer_candidates.json work/p
 Pour refaire les requêtes REA : ouvrir l'ELF mappé, attendre `binary_overview`, interroger les 8 463 valeurs `pointer_value` de l'inventaire puis les 232 fonctions Thumb manquées absentes de cet inventaire à `addr|1`. Sauvegarder les enveloppes `{address, result}` avec `structuredContent.normalized_result` et l'identifiant de preuve. `list_procedures` permet de vérifier la stabilité de la baseline.
 
 ## Conventions
-Réponses courtes, mode développeur. Déléguer à Luna quand cela économise le contexte (autorisation de Wladimir). Après chaque étape, actualiser les deux pages Notion et le fichier de reprise. Mémoire en lecture seule pour Codex ; bilan des ajouts éventuels en fin de session seulement, selon Wladimir. Ne jamais publier de ROM ni d'ELF.
+Réponses courtes, mode développeur. Déléguer à Luna quand cela économise le contexte (autorisation de sunnywlad). Après chaque étape, actualiser les deux pages Notion et le fichier de reprise. Mémoire en lecture seule pour Codex ; bilan des ajouts éventuels en fin de session seulement, selon sunnywlad. Ne jamais publier de ROM ni d'ELF.
 
 Pages actualisées jusqu'à l'étape 13 ; étapes 14 à 27 en attente. Aucun outil Notion utilisé dans ce lot ; les fichiers locaux font foi :
 - [Golden Sun : reprise](https://app.notion.com/p/3f7e8064f32181b18c3de21b11da95d0)

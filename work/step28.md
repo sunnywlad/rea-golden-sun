@@ -137,4 +137,4 @@ Les 390 comparaisons synthétiques couvrent tous les indices pixel 1..223, tous 
 
 Prochain lot distinct : suivre ce tampon de 32 × 32 indices vers le transfert de tuiles, la palette et l'attribut de miroir, avec un seul exemple SPR_000/animation 0/direction 0x0000. Établir d'abord l'organisation mémoire des tuiles et la palette réellement choisie. Garder séparées l'enquête sur le mode 12, l'audit du témoin compressé et l'accessibilité du visualiseur. Aucun de ces lots n'est lancé ici.
 
-Wladimir a ensuite demandé d'enregistrer en mémoire et d'arrêter. Cette instruction a autorisé la mise à jour de l'entrée Golden Sun et de son index vers l'étape 28. Travail arrêté ; aucun prochain lot lancé. Notion n'a pas été actualisé.
+sunnywlad a ensuite demandé d'enregistrer en mémoire et d'arrêter. Cette instruction a autorisé la mise à jour de l'entrée Golden Sun et de son index vers l'étape 28. Travail arrêté ; aucun prochain lot lancé. Notion n'a pas été actualisé.

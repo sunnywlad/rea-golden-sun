@@ -9,7 +9,7 @@
 - Troisième référence propre `external/goldensun_html5`, commit `b8b086dc4a15025778acd1ce861c4ef7d6fda426`, shallow/blob:none/sparse. 259 blobs source/documentation présents, 367 absents. Aucun média, atlas JSON ou base de contenu téléchargé ; shaders JS/GLSL autorisés sous assets/filters. Inventaire exact dans `work/external_references.json` et `external/README.md`.
 - Moteur TypeScript/JavaScript Phaser CE 2.19.0, viewport 240 × 160, atlas/animations nommées, huit directions et miroir de combat par scale.x négative. Représentations distinctes du GBA ; aucune identité des pixels, palette 224, seize tuiles ou raster `32-x` déduite. Pas d'exécution du moteur HTML5.
 - Licence MIT pour logiciel/documentation avec conservation des notices ; droits des médias séparément réservés par son README. Pas de modification des trois références externes, aucun build/dépendance/sous-module, aucun Ghidra.
-- **Lot 33 prévu, non lancé :** archives des projets Ghidra intermédiaires/rejetés/remplacés après contrôle intégrité/SHA256, projet retenu et preuves intacts ; index SQLite sans contenus, régénérable/vérifiable. Attendre l'ordre explicite de Wladimir après le prochain `/clear`, voir `CLEAR_HANDOFF.md`.
+- **Lot 33 prévu, non lancé :** archives des projets Ghidra intermédiaires/rejetés/remplacés après contrôle intégrité/SHA256, projet retenu et preuves intacts ; index SQLite sans contenus, régénérable/vérifiable. Attendre l'ordre explicite de sunnywlad après le prochain `/clear`, voir `CLEAR_HANDOFF.md`.
 
 Configuration prochaine revue Sol/medium, principal Sol/high et relevés Luna/low inchangés. Notion/mémoire restent à Claude. Aucun prochain lot lancé.
 
